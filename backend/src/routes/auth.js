@@ -46,7 +46,7 @@ router.post('/login', async (req, res, next) => {
     }
 
     const found = await query(
-      'SELECT id, username, password_hash FROM users WHERE username = $1 AND is_active = TRUE',
+      'SELECT id, username, password_hash FROM users WHERE LOWER(username) = LOWER($1) AND is_active = TRUE',
       [String(username).trim()]
     );
     if (found.rows.length === 0) {

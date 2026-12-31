@@ -46,8 +46,23 @@ app.get('/', (_req, res) => {
   });
 });
 
-app.get('/api/health', (_req, res) => {
-  res.json({ status: 'ok', utc: new Date().toISOString() });
+app.get('/api/health', async (_req, res) => {
+  try {
+    const dbRes = await query('SELECT COUNT(*)::int AS user_count FROM users');
+    res.json({
+      status: 'ok',
+      database: 'connected',
+      seededUsers: dbRes.rows[0]?.user_count ?? 0,
+      utc: new Date().toISOString(),
+    });
+  } catch (err) {
+    res.status(503).json({
+      status: 'error',
+      database: 'disconnected',
+      error: err.message,
+      utc: new Date().toISOString(),
+    });
+  }
 });
 
 app.use('/swagger', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
