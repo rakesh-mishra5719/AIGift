@@ -1,0 +1,20 @@
+{
+  "name": "Our Little Corner",
+  "short_name": "Little Corner",
+  "description": "Two Languages, One Connection — Private Telugu-Hindi language exchange & chat.",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FFF9F5",
+  "theme_color": "#B99BCB",
+  "categories": ["education", "social"],
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

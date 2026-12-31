@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-cream: #fff9f5;
+    --lavender: #b99bcb;
+    --pastel-pink: #f4cadd;
+    --rose-accent: #d98ba6;
+    --charcoal: #302c35;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #fff9f5;
+    color: #302c35;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .dark body {
+    background-color: #18151d;
+    color: #fff9f5;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(185, 155, 203, 0.22);
+  }
+
+  .dark .glass {
+    background: rgba(34, 30, 41, 0.78);
+    border: 1px solid rgba(185, 155, 203, 0.16);
+  }
+
+  .soft-gradient {
+    background: linear-gradient(135deg, #fff9f5 0%, #fceef4 50%, #f2ebf6 100%);
+  }
+
+  .dark .soft-gradient {
+    background: linear-gradient(135deg, #18151d 0%, #231b29 55%, #1e1928 100%);
+  }
+
+  .brand-gradient {
+    background: linear-gradient(135deg, #b99bcb 0%, #d98ba6 55%, #f4cadd 100%);
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(185, 155, 203, 0.35);
+    border-radius: 9999px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: rgba(217, 139, 166, 0.55);
+  }
+}
