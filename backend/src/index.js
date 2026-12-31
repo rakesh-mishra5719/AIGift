@@ -4,6 +4,8 @@ import path from 'node:path';
 import express from 'express';
 import cors from 'cors';
 import { Server } from 'socket.io';
+import swaggerUi from 'swagger-ui-express';
+import { swaggerSpec } from './swagger.js';
 import { verifyToken } from './middleware/auth.js';
 import { query } from './db.js';
 import { ensureSeeded } from './services/seed.js';
@@ -35,9 +37,21 @@ if (process.env.NODE_ENV !== 'production') {
   app.use('/uploads', express.static(path.join(process.cwd(), 'uploads')));
 }
 
+app.get('/', (_req, res) => {
+  res.json({
+    status: 'ok',
+    service: 'Our Little Corner API',
+    health: '/api/health',
+    swagger: '/swagger',
+  });
+});
+
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', utc: new Date().toISOString() });
 });
+
+app.use('/swagger', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
