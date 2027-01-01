@@ -112,7 +112,7 @@ export default function MessageInput({ onSendMessage, onTyping, onOpenSurprise, 
   };
 
   return (
-    <div className="p-3 sm:p-4 glass border-t border-lavender/20 dark:border-night-border">
+    <div className="shrink-0 p-2 sm:p-4 glass border-t border-lavender/20 dark:border-night-border pb-[max(0.5rem,env(safe-area-inset-bottom))]">
       {replyTo && (
         <div className="mb-2 flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-lavender-50 dark:bg-night-bg/70 border border-lavender/25 text-xs">
           <div className="min-w-0">
@@ -135,40 +135,40 @@ export default function MessageInput({ onSendMessage, onTyping, onOpenSurprise, 
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="flex items-center gap-2">
-        <button type="button" onClick={() => setShowEmojis((s) => !s)} className="p-2.5 rounded-2xl text-charcoal-light hover:bg-lavender-100/70 dark:text-cream-200 dark:hover:bg-night-border transition-colors" title="Emoji picker">
-          <Smile size={20} />
+      <form onSubmit={handleSubmit} className="flex items-center gap-1 sm:gap-2">
+        <button type="button" onClick={() => setShowEmojis((s) => !s)} className="shrink-0 p-2 sm:p-2.5 rounded-2xl text-charcoal-light hover:bg-lavender-100/70 dark:text-cream-200 dark:hover:bg-night-border transition-colors" title="Emoji picker">
+          <Smile size={19} />
         </button>
 
         <input ref={fileInputRef} type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
-        <button type="button" disabled={uploading} onClick={() => fileInputRef.current?.click()} className="p-2.5 rounded-2xl text-charcoal-light hover:bg-lavender-100/70 dark:text-cream-200 dark:hover:bg-night-border transition-colors disabled:opacity-50" title="Share image">
-          <ImageIcon size={20} />
+        <button type="button" disabled={uploading} onClick={() => fileInputRef.current?.click()} className="shrink-0 p-2 sm:p-2.5 rounded-2xl text-charcoal-light hover:bg-lavender-100/70 dark:text-cream-200 dark:hover:bg-night-border transition-colors disabled:opacity-50" title="Share image">
+          <ImageIcon size={19} />
         </button>
 
-        <button type="button" onClick={onOpenSurprise} className="p-2.5 rounded-2xl text-roseAccent hover:bg-pastelPink-100/70 dark:hover:bg-roseAccent/20 transition-colors" title="Reveal a surprise message">
-          <Gift size={20} />
+        <button type="button" onClick={onOpenSurprise} className="shrink-0 p-2 sm:p-2.5 rounded-2xl text-roseAccent hover:bg-pastelPink-100/70 dark:hover:bg-roseAccent/20 transition-colors" title="Reveal a surprise message">
+          <Gift size={19} />
         </button>
 
         <input
           type="text"
           value={text}
           onChange={handleTextChange}
-          placeholder={recording ? `Recording voice... ${recordSeconds}s` : uploading ? 'Uploading media...' : 'Write something sweet in Telugu, Hindi, or English...'}
+          placeholder={recording ? `Recording... ${recordSeconds}s` : uploading ? 'Uploading...' : 'Message...'}
           disabled={recording || uploading}
-          className="flex-1 min-w-0 px-4 py-2.5 rounded-2xl bg-white/90 dark:bg-night-card border border-lavender/25 dark:border-night-border text-sm text-charcoal dark:text-cream-100 placeholder:text-charcoal-muted focus:outline-none focus:ring-2 focus:ring-lavender/50"
+          className="flex-1 min-w-0 px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-white/90 dark:bg-night-card border border-lavender/25 dark:border-night-border text-sm text-charcoal dark:text-cream-100 placeholder:text-charcoal-muted focus:outline-none focus:ring-2 focus:ring-lavender/50"
         />
 
         {recording ? (
-          <button type="button" onClick={stopRecording} className="p-2.5 rounded-2xl bg-roseAccent text-white animate-pulse shadow-soft" title="Stop & send voice message">
+          <button type="button" onClick={stopRecording} className="shrink-0 p-2 sm:p-2.5 rounded-2xl bg-roseAccent text-white animate-pulse shadow-soft" title="Stop & send voice message">
             <Square size={18} fill="currentColor" />
           </button>
         ) : (
-          <button type="button" disabled={uploading} onClick={startRecording} className="p-2.5 rounded-2xl text-charcoal-light hover:bg-lavender-100/70 dark:text-cream-200 dark:hover:bg-night-border transition-colors disabled:opacity-50" title="Record voice message">
-            <Mic size={20} />
+          <button type="button" disabled={uploading} onClick={startRecording} className="shrink-0 p-2 sm:p-2.5 rounded-2xl text-charcoal-light hover:bg-lavender-100/70 dark:text-cream-200 dark:hover:bg-night-border transition-colors disabled:opacity-50" title="Record voice message">
+            <Mic size={19} />
           </button>
         )}
 
-        <button type="submit" disabled={!text.trim() || uploading || recording} className="p-2.5 sm:px-4 rounded-2xl brand-gradient text-white font-medium shadow-soft hover:opacity-95 disabled:opacity-40 transition-all flex items-center gap-1.5" title="Send message">
+        <button type="submit" disabled={!text.trim() || uploading || recording} className="shrink-0 p-2.5 sm:px-4 rounded-2xl brand-gradient text-white font-medium shadow-soft hover:opacity-95 disabled:opacity-40 transition-all flex items-center gap-1.5" title="Send message">
           <Send size={18} />
           <span className="hidden sm:inline text-sm">Send</span>
         </button>

@@ -9,15 +9,15 @@ export default function AppLayout({ title, subtitle, rightPanel = null, headerRi
   const { heartBurst } = useChat();
 
   return (
-    <div className="min-h-screen flex soft-gradient relative">
+    <div className={`${fullHeight ? 'h-[100dvh] overflow-hidden' : 'min-h-[100dvh]'} flex soft-gradient relative`}>
       <FloatingHearts burstKey={heartBurst?.id} />
       <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
-      <div className="flex-1 flex flex-col min-w-0 relative z-10">
+      <div className="flex-1 flex flex-col min-w-0 min-h-0 relative z-10">
         <Header title={title} subtitle={subtitle} onMenuClick={() => setSidebarOpen(true)} rightSlot={headerRight} />
 
-        <div className={`flex-1 flex min-h-0 ${fullHeight ? 'h-[calc(100vh-65px)] overflow-hidden' : ''}`}>
-          <main className={`flex-1 min-w-0 ${fullHeight ? 'flex flex-col h-full' : 'p-4 sm:p-6 lg:p-8'}`}>
+        <div className={`flex-1 flex min-h-0 ${fullHeight ? 'overflow-hidden' : ''}`}>
+          <main className={`flex-1 min-w-0 min-h-0 ${fullHeight ? 'flex flex-col h-full overflow-hidden' : 'p-4 sm:p-6 lg:p-8'}`}>
             {children}
           </main>
 

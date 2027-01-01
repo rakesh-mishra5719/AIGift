@@ -39,6 +39,14 @@ export default function ChatWindow() {
   }, [messages.length, partnerTyping]);
 
   useEffect(() => {
+    const handleResize = () => {
+      bottomRef.current?.scrollIntoView({ behavior: 'auto' });
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  useEffect(() => {
     if (activeConversation?.id) markConversationRead(activeConversation.id);
   }, [activeConversation?.id, messages.length, markConversationRead]);
 
@@ -68,8 +76,8 @@ export default function ChatWindow() {
   const partner = activeConversation?.partner;
 
   return (
-    <div className={`flex-1 flex flex-col h-full min-h-0 ${currentChatTheme.bgClass} transition-colors duration-300`}>
-      <div className="px-4 sm:px-6 py-3 glass border-b border-lavender/15 dark:border-night-border flex items-center justify-between gap-3">
+    <div className={`flex-1 flex flex-col h-full min-h-0 overflow-hidden ${currentChatTheme.bgClass} transition-colors duration-300`}>
+      <div className="shrink-0 px-3 sm:px-6 py-2.5 sm:py-3 glass border-b border-lavender/15 dark:border-night-border flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <div className="relative">
             <div className="w-10 h-10 rounded-2xl brand-gradient text-white font-semibold flex items-center justify-center shadow-sm">
@@ -106,7 +114,7 @@ export default function ChatWindow() {
         </div>
       )}
 
-      <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 scrollbar-thin">
+      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 sm:px-6 py-4 scrollbar-thin">
         {hasMore && (
           <div className="flex justify-center mb-4">
             <button type="button" disabled={loadingMessages} onClick={handleLoadOlder} className="px-4 py-1.5 rounded-full text-xs font-medium bg-white/85 dark:bg-night-card border border-lavender/25 text-charcoal-light hover:border-lavender shadow-sm">
