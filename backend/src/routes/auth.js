@@ -67,4 +67,39 @@ router.post('/login', async (req, res, next) => {
   }
 });
 
+// Temporary quick-enter endpoint to bypass username/password during setup
+router.post('/quick-enter', async (req, res, next) => {
+  try {
+    if (process.env.ALLOW_QUICK_ENTER === 'false') {
+      return res.status(403).json({ message: 'Quick enter is disabled.' });
+    }
+
+    const role = String(req.body?.role || 'telugu').toLowerCase();
+    const targetLang = role === 'hindi' ? 'Hindi' : 'Telugu';
+
+    let found = await query(
+      `SELECT u.id
+       FROM users u
+       JOIN user_profiles p ON p.user_id = u.id
+       WHERE u.is_active = TRUE AND LOWER(p.native_language) = LOWER($1)
+       ORDER BY u.id ASC
+       LIMIT 1`,
+      [targetLang]
+    );
+
+    if (found.rows.length === 0) {
+      found = await query('SELECT id FROM users WHERE is_active = TRUE ORDER BY id ASC LIMIT 1');
+    }
+    if (found.rows.length === 0) {
+      return res.status(404).json({ message: 'No users found in database. Please run schema/seed scripts.' });
+    }
+
+    const user = await getUserDto(found.rows[0].id);
+    const token = signToken(user.id, user.username);
+    return res.json({ token, user });
+  } catch (err) {
+    return next(err);
+  }
+});
+
 export default router;

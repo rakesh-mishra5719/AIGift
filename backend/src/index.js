@@ -65,8 +65,11 @@ app.get('/api/health', async (_req, res) => {
   }
 });
 
-app.use('/swagger', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
-app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+app.get('/swagger.json', (_req, res) => {
+  res.json(swaggerSpec);
+});
+
+app.use('/swagger', swaggerUi.serve, swaggerUi.setup(null, { swaggerOptions: { url: '/swagger.json' } }));
 
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);

@@ -60,6 +60,15 @@ export function AuthProvider({ children }) {
     return data.user;
   };
 
+  const quickEnter = async (role = 'telugu') => {
+    const { data } = await api.post('/auth/quick-enter', { role });
+    localStorage.setItem('olc_token', data.token);
+    localStorage.setItem('olc_user', JSON.stringify(data.user));
+    setUser(data.user);
+    applyUserSettings(data.user);
+    return data.user;
+  };
+
   const logout = () => {
     localStorage.removeItem('olc_token');
     localStorage.removeItem('olc_user');
@@ -72,7 +81,7 @@ export function AuthProvider({ children }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, isAuthenticated: Boolean(user), login, logout, refreshProfile, updateUserState }}>
+    <AuthContext.Provider value={{ user, loading, isAuthenticated: Boolean(user), login, quickEnter, logout, refreshProfile, updateUserState }}>
       {children}
     </AuthContext.Provider>
   );

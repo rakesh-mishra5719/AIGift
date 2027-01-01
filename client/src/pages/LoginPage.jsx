@@ -7,7 +7,7 @@ import { wakeUpBackend } from '../api/client';
 import FloatingHearts from '../components/FloatingHearts';
 
 export default function LoginPage() {
-  const { login, isAuthenticated } = useAuth();
+  const { login, quickEnter, isAuthenticated } = useAuth();
   const navigate = useNavigate();
 
   const [username, setUsername] = useState('');
@@ -25,6 +25,23 @@ export default function LoginPage() {
     wakeUpBackend().finally(() => setWaking(false));
   }, []);
 
+  const handleQuickEnter = async (role) => {
+    setError('');
+    setSubmitting(true);
+    try {
+      await quickEnter(role);
+      navigate('/dashboard', { replace: true });
+    } catch (err) {
+      if (!err.response) {
+        setError('Cannot reach the backend server. Please check VITE_API_BASE_URL and CORS_ORIGINS.');
+      } else {
+        setError(err.response?.data?.message || 'Quick enter failed.');
+      }
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
@@ -33,7 +50,11 @@ export default function LoginPage() {
       await login(username.trim(), password);
       navigate('/dashboard', { replace: true });
     } catch (err) {
-      setError(err.response?.data?.message || 'Unable to sign in. Please check your username and password.');
+      if (!err.response) {
+        setError('Cannot reach the backend server. Please check VITE_API_BASE_URL and CORS_ORIGINS.');
+      } else {
+        setError(err.response?.data?.message || 'Unable to sign in. Please check your username and password.');
+      }
     } finally {
       setSubmitting(false);
     }
@@ -70,6 +91,36 @@ export default function LoginPage() {
             {error}
           </div>
         )}
+
+        <div className="mb-6 space-y-2.5">
+          <p className="text-xs font-semibold text-charcoal-light dark:text-cream-200/80">
+            Instant Access (No Password Needed)
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              disabled={submitting}
+              onClick={() => handleQuickEnter('telugu')}
+              className="py-3 px-4 rounded-2xl brand-gradient text-white font-semibold text-xs sm:text-sm shadow-soft hover:opacity-95 disabled:opacity-50"
+            >
+              Enter as Telugu Teacher
+            </button>
+            <button
+              type="button"
+              disabled={submitting}
+              onClick={() => handleQuickEnter('hindi')}
+              className="py-3 px-4 rounded-2xl bg-white/90 dark:bg-night-card border border-lavender/30 text-charcoal dark:text-cream-100 font-semibold text-xs sm:text-sm shadow-sm hover:border-roseAccent disabled:opacity-50"
+            >
+              Enter as Hindi Teacher
+            </button>
+          </div>
+        </div>
+
+        <div className="relative flex py-2 items-center mb-4">
+          <div className="flex-grow border-t border-lavender/20" />
+          <span className="flex-shrink mx-3 text-[11px] uppercase tracking-wider text-charcoal-muted">or sign in with password</span>
+          <div className="flex-grow border-t border-lavender/20" />
+        </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
